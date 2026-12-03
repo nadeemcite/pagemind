@@ -1,0 +1,42 @@
+
+=== connected 23:02:12 ===
+[10003] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[10004] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[20031] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[20032] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[30049] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[30050] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[40067] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[40068] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[50085] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[50086] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[60103] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[60104] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[73036] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[73037] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[83054] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[83055] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[93072] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[93073] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[103090] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[103091] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[113118] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[113119] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[123146] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[123147] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[133164] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[133165] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[143182] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[143183] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[153200] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[153201] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[163218] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[163219] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[173236] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[173237] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[183254] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[183255] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[193272] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[193273] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[203290] [INF] [MEM] Free: 157400 bytes, Total: 259396 bytes, Min Free: 156756 bytes, MaxAlloc: 114676 bytes
+[203291] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes

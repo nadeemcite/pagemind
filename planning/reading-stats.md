@@ -57,7 +57,7 @@ Sessions that cross midnight count on their start day (simple, matches Almanac c
   Built as its own theme, **"PageMind default"** (owner's request, so Lyra Extended stays as
   upstream): Lyra 3 covers styling, one cover in column one, the panel in columns two and three.
   Default in PageMind builds only. Other Home styles do not show stats.
-- **Stats page**: new activity: streak (current and longest), today / week / month / all time,
+- **Stats page** (`ReadingStatsActivity`, opened by selecting the Home panel): streak (current and longest), today / week / month / all time, sessions,
   a 7-day bar chart drawn with rectangles, the last 5 books with time and progress.
 - **Setting**: none; choosing the "PageMind default" theme turns the stats on.
 - **Heap**: no allocation in the render path; the summary is a fixed struct. Line parsing

@@ -164,6 +164,8 @@ today and this week, books finished, and a bar for each of the last 7 days.
 
 <p align="center"><img src="docs/images/pagemind/stats.png" alt="Home with the current book and a 9-day reading streak panel" width="360"></p>
 
+- **More detail.** Select the panel to open **Reading stats**: this month, all time, reading
+  sessions, a larger 7-day chart and your last 5 books.
 - **Offline.** Worked out on the reader from its own reading log. Nothing is sent anywhere.
 - **What counts.** A page counts after 2 seconds on it. A day joins the streak after one minute of
   reading. A book counts as finished when you reach 98 %.

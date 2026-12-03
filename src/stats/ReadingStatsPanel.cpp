@@ -15,6 +15,8 @@ namespace {
 constexpr int BAR_AREA_HEIGHT = 34;
 constexpr int BAR_GAP = 6;
 
+}  // namespace
+
 void formatDuration(char* out, const size_t size, const uint32_t seconds) {
   const uint32_t minutes = seconds / 60;
   if (seconds == 0) {
@@ -30,7 +32,6 @@ void formatDuration(char* out, const size_t size, const uint32_t seconds) {
   }
 }
 
-// One "label ........ value" row; returns the y of the next row.
 int drawRow(GfxRenderer& renderer, const Rect& rect, const int y, const char* label, const char* value) {
   renderer.drawText(SMALL_FONT_ID, rect.x, y, label, true);
   const int valueWidth = renderer.getTextWidth(UI_10_FONT_ID, value, EpdFontFamily::BOLD);
@@ -55,7 +56,25 @@ void drawBars(GfxRenderer& renderer, const Rect& rect, const Summary& summary) {
   }
 }
 
-}  // namespace
+int drawStreak(GfxRenderer& renderer, const int x, int y, const Summary& summary) {
+  char text[32];
+  snprintf(text, sizeof(text), "%u", static_cast<unsigned>(summary.currentStreak));
+  renderer.drawText(NOTOSANS_18_FONT_ID, x, y, text, true, EpdFontFamily::BOLD);
+  const int bigHeight = renderer.getLineHeight(NOTOSANS_18_FONT_ID);
+  const int numberWidth = renderer.getTextWidth(NOTOSANS_18_FONT_ID, text, EpdFontFamily::BOLD);
+  const int labelHeight = renderer.getLineHeight(UI_12_FONT_ID);
+  renderer.drawText(UI_12_FONT_ID, x + numberWidth + 8, y + (bigHeight - labelHeight) / 2, tr(STR_STATS_DAY_STREAK),
+                    true);
+  y += bigHeight;
+
+  if (summary.longestStreak == 1) {
+    snprintf(text, sizeof(text), "%s", tr(STR_STATS_BEST_ONE_DAY));
+  } else {
+    snprintf(text, sizeof(text), tr(STR_STATS_BEST_DAYS), static_cast<int>(summary.longestStreak));
+  }
+  renderer.drawText(SMALL_FONT_ID, x, y, text, true);
+  return y + renderer.getLineHeight(SMALL_FONT_ID);
+}
 
 void drawPanel(GfxRenderer& renderer, const Rect& rect, const Summary& summary) {
   if (rect.width <= 0 || rect.height <= 0) return;
@@ -74,23 +93,7 @@ void drawPanel(GfxRenderer& renderer, const Rect& rect, const Summary& summary) 
   char text[32];
   int y = rect.y;
 
-  // Big streak number with its label beside it.
-  snprintf(text, sizeof(text), "%u", static_cast<unsigned>(summary.currentStreak));
-  renderer.drawText(NOTOSANS_18_FONT_ID, rect.x, y, text, true, EpdFontFamily::BOLD);
-  const int bigHeight = renderer.getLineHeight(NOTOSANS_18_FONT_ID);
-  const int numberWidth = renderer.getTextWidth(NOTOSANS_18_FONT_ID, text, EpdFontFamily::BOLD);
-  const int labelHeight = renderer.getLineHeight(UI_12_FONT_ID);
-  renderer.drawText(UI_12_FONT_ID, rect.x + numberWidth + 8, y + (bigHeight - labelHeight) / 2,
-                    tr(STR_STATS_DAY_STREAK), true);
-  y += bigHeight;
-
-  if (summary.longestStreak == 1) {
-    snprintf(text, sizeof(text), "%s", tr(STR_STATS_BEST_ONE_DAY));
-  } else {
-    snprintf(text, sizeof(text), tr(STR_STATS_BEST_DAYS), static_cast<int>(summary.longestStreak));
-  }
-  renderer.drawText(SMALL_FONT_ID, rect.x, y, text, true);
-  y += renderer.getLineHeight(SMALL_FONT_ID) + 6;
+  y = drawStreak(renderer, rect.x, y, summary) + 6;
 
   renderer.drawLine(rect.x, y, rect.x + rect.width, y, true);
   y += 8;

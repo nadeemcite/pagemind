@@ -16,4 +16,9 @@ bool refresh(Stats& stats, int64_t now);
 // UTC offset of the device clock at `at`, in minutes; the rule that wrote the log's tz field.
 int localUtcOffsetMinutes(int64_t at);
 
+// Refreshes the stats and copies out the summary and, when `books` is given, up to
+// RECENT_BOOK_SLOTS recent books (newest first; pass `books` and `bookCount` together). The ~6 KB Stats lives on the
+// heap only during the call. Returns false without a trusted clock (days cannot be counted) or on OOM.
+bool loadSummary(Summary& summary, RecentBook* books = nullptr, int* bookCount = nullptr);
+
 }  // namespace readingstats

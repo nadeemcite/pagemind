@@ -113,7 +113,7 @@ The Home screen is the main entry point to the firmware. From here you can navig
 
 When saved reading progress is available, Lyra shows the percentage and a progress bar below the book title and author.
 
-With the "PageMind default" theme, Home shows your current book beside your reading stats: the day streak and best streak, time read today and this week, books finished, and a bar for each of the last 7 days. A day counts toward the streak after one minute of reading.
+With the "PageMind default" theme, Home shows your current book beside your reading stats: the day streak and best streak, time read today and this week, books finished, and a bar for each of the last 7 days. A day counts toward the streak after one minute of reading. To open **Reading stats**, move the selection from the book to the stats panel and press **Confirm**, or tap the panel: time read this month and all time, reading sessions, a larger chart of the last 7 days, and your last 5 books with time read and progress. **Back** returns to Home.
 
 ### 3.2 Reading Mode
 

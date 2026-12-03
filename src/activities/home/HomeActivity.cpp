@@ -10,7 +10,6 @@
 #include <LibraryBuilder.h>
 #include <LibraryIndexFile.h>
 #include <Memory.h>
-#include <TrustedTime.h>
 #include <Utf8.h>
 #include <Xtc.h>
 
@@ -23,6 +22,7 @@
 #include "HapticFeedback.h"
 #include "MappedInputManager.h"
 #include "OpdsServerStore.h"
+#include "ReadingStatsActivity.h"
 #include "RecentBooksStore.h"
 #include "components/UITheme.h"
 #include "components/themes/pagemind/PageMindTheme.h"
@@ -32,9 +32,7 @@
 
 int HomeActivity::getMenuItemCount() const {
   int count = 4;  // File Browser, Library, File transfer, Settings
-  if (!recentBooks.empty()) {
-    count += recentBooks.size();
-  }
+  count += tileCount();
   if (slotItem() != HomeMenuItem::NONE) {
     count++;
   }
@@ -252,7 +250,8 @@ void HomeActivity::onEnter() {
   const bool pageMindHome = !coverGridUi && UITheme::hasPageMindHome();
   loadRecentBooks(coverGridUi ? CoverGridHomeUi::MAX_BOOKS : pageMindHome ? 1 : metrics.homeRecentBooksCount);
   hasContinueReading = !recentBooks.empty();
-  if (pageMindHome) loadStatsSummary();
+  // The theme draws the panel only beside a book (see PageMindTheme::drawRecentBookCover).
+  hasStatsTile = pageMindHome && loadStatsSummary() && hasContinueReading;
   if (coverGridUi) {
     fillCoverGridFromLibrary();
     resolveGridCoverPaths();
@@ -267,25 +266,20 @@ void HomeActivity::onEnter() {
     continueReadingProgress = loadBookProgress(recentBooks.front().path);
   }
 
-  const auto base = static_cast<int>(recentBooks.size());
+  const auto base = tileCount();
   selectorIndex = initialMenuItem == HomeMenuItem::NONE ? 0 : base + menuItemToIndex(initialMenuItem, slotItem());
 
   // Trigger first update
   requestUpdate();
 }
 
-void HomeActivity::loadStatsSummary() {
+bool HomeActivity::loadStatsSummary() {
   PageMindTheme::clearStatsSummary();
-  const int64_t now = trustedtime::trustedNow();
-  if (now <= 0) return;  // no trusted clock: days cannot be counted, so the panel stays hidden
-  // ~6 KB, freed before the first render: only the summary is kept (by the theme).
-  const auto stats = makeUniqueNoThrow<readingstats::Stats>();
-  if (!stats) {
-    LOG_ERR("HOME", "OOM: reading stats");
-    return;
-  }
-  readingstats::refresh(*stats, now);
-  PageMindTheme::setStatsSummary(stats->summarize(now, readingstats::localUtcOffsetMinutes(now)));
+  readingstats::Summary summary;
+  // No trusted clock or OOM: the panel stays hidden.
+  if (!readingstats::loadSummary(summary)) return false;
+  PageMindTheme::setStatsSummary(summary);
+  return true;
 }
 
 void HomeActivity::onExit() {
@@ -343,7 +337,11 @@ void HomeActivity::loop() {
       onRecentBookSelected(recentBooks[selectorIndex].path);
       return;
     }
-    const int menuIndex = selectorIndex - static_cast<int>(recentBooks.size());
+    if (selectorIndex < tileCount()) {
+      onReadingStatsOpen();
+      return;
+    }
+    const int menuIndex = selectorIndex - tileCount();
     switch (indexToMenuItem(menuIndex, slotItem())) {
       case HomeMenuItem::FILE_BROWSER:
         onFileBrowserOpen();
@@ -452,10 +450,12 @@ void HomeActivity::loop() {
   const int recentCount = std::min(static_cast<int>(recentBooks.size()), coverColumnCount);
   const int coverColumnWidth = (content.width - 2 * metrics.contentSidePadding) / coverColumnCount;
   int touchedBook = -1;
+  // The stats panel fills the columns after the book, so every column is a target.
   const auto coverTouch = mappedInput.colTouch(touchedBook, content.x + metrics.contentSidePadding, coverColumnWidth,
-                                               recentCount, metrics.homeTopPadding,
+                                               hasStatsTile ? coverColumnCount : recentCount, metrics.homeTopPadding,
                                                metrics.homeTopPadding + metrics.homeCoverTileHeight, coverColumnWidth);
   if (coverTouch != MappedInputManager::RowTouch::None) {
+    touchedBook = std::min(touchedBook, tileCount() - 1);
     if (coverTouch == MappedInputManager::RowTouch::Down) {
       if (selectorIndex != touchedBook) {
         selectorIndex = touchedBook;
@@ -470,8 +470,7 @@ void HomeActivity::loop() {
   }
 
   const int menuTop = metrics.homeTopPadding + metrics.homeCoverTileHeight + metrics.homeMenuTopOffset;
-  const int renderedMenuCount =
-      menuCount - (metrics.homeContinueReadingInMenu ? 0 : static_cast<int>(recentBooks.size()));
+  const int renderedMenuCount = menuCount - (metrics.homeContinueReadingInMenu ? 0 : tileCount());
   int menuRow = -1;
   // Row height from the theme, not the metrics table: RoundedRaff draws
   // font-derived rows and the touch grid must match the visuals exactly.
@@ -479,8 +478,7 @@ void HomeActivity::loop() {
   const auto menuTouch = mappedInput.rowTouch(menuRow, menuTop, menuRowHeight + metrics.menuSpacing, renderedMenuCount,
                                               0, INT32_MAX, menuRowHeight);
   if (menuTouch != MappedInputManager::RowTouch::None) {
-    const int touchedIndex =
-        metrics.homeContinueReadingInMenu ? menuRow : menuRow + static_cast<int>(recentBooks.size());
+    const int touchedIndex = metrics.homeContinueReadingInMenu ? menuRow : menuRow + tileCount();
     if (menuTouch == MappedInputManager::RowTouch::Down) {
       if (selectorIndex != touchedIndex) {
         selectorIndex = touchedIndex;
@@ -594,7 +592,7 @@ void HomeActivity::render(RenderLock&&) {
            pageHeight - (metrics.headerHeight + metrics.homeTopPadding + metrics.verticalSpacing +
                          metrics.homeMenuTopOffset + metrics.buttonHintsHeight)},
       static_cast<int>(menuItems.size()),
-      metrics.homeContinueReadingInMenu ? selectorIndex : selectorIndex - recentBooks.size(),
+      metrics.homeContinueReadingInMenu ? selectorIndex : selectorIndex - tileCount(),
       [&menuItems](int index) { return std::string(menuItems[index]); },
       [&menuIcons](int index) { return menuIcons[index]; });
 
@@ -625,3 +623,13 @@ void HomeActivity::onFileTransferOpen() { activityManager.goToFileTransfer(); }
 void HomeActivity::onOpdsBrowserOpen() { activityManager.goToBrowser(); }
 
 void HomeActivity::onPluginsOpen() { activityManager.goToPlugins(); }
+
+// Pushed, so Back returns to Home with the panel still selected.
+void HomeActivity::onReadingStatsOpen() {
+  auto page = makeUniqueNoThrow<ReadingStatsActivity>(renderer, mappedInput);
+  if (!page) {
+    LOG_ERR("HOME", "OOM: reading stats page");
+    return;
+  }
+  startActivityForResult(std::move(page), [](const ActivityResult&) {});
+}

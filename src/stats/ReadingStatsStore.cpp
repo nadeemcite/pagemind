@@ -3,7 +3,9 @@
 #include <HalStorage.h>
 #include <Logging.h>
 #include <Memory.h>
+#include <TrustedTime.h>
 
+#include <algorithm>
 #include <cstring>
 #include <ctime>
 
@@ -130,8 +132,31 @@ bool refresh(Stats& stats, const int64_t now) {
   const size_t start = offset;
   const size_t folded = foldFrom(file, stats, offset, now);
   file.close();
+  LOG_DBG("STATS", "%s; folded %u new log bytes", fromCache ? "From cache" : "Full rebuild",
+          static_cast<unsigned>(folded - start));
   if (folded != start && !writeCache(stats, static_cast<uint32_t>(folded), head)) {
     LOG_DBG("STATS", "Cache not saved; the log will be folded again next time");
+  }
+  return true;
+}
+
+bool loadSummary(Summary& summary, RecentBook* books, int* bookCount) {
+  summary = {};
+  if (bookCount) *bookCount = 0;
+  const int64_t now = trustedtime::trustedNow();
+  if (now <= 0) return false;
+  const auto stats = makeUniqueNoThrow<Stats>();
+  if (!stats) {
+    LOG_ERR("STATS", "OOM: reading stats (%u bytes)", static_cast<unsigned>(sizeof(Stats)));
+    return false;
+  }
+  refresh(*stats, now);
+  summary = stats->summarize(now, localUtcOffsetMinutes(now));
+  if (books && bookCount) {
+    int count = 0;
+    const RecentBook* recent = stats->recentBooks(count);
+    *bookCount = std::min(count, RECENT_BOOK_SLOTS);
+    std::copy(recent, recent + *bookCount, books);
   }
   return true;
 }

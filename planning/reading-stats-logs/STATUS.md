@@ -1,6 +1,6 @@
 # Reading stats: status
 
-**Current position:** Phase 3 working on the device (2026-12-03): theme "PageMind default" shows one cover and the stats panel; Lyra Extended is unchanged. Firmware-handoff reviews done; review fixes built and host-tested. Home timing still to measure.
+**Current position:** Phase 4 stats page done on the device (2026-12-04), awaiting commit. Next: Phase 5, the device checklist and release 0.3.0.
 
 **Plan:** [../reading-stats.md](../reading-stats.md)
 
@@ -19,13 +19,42 @@
 - Deferred (advisory): read/write the cache straight into `Stats` instead of a ~6 KB buffer; build the JSON filter once per fold; a session rejected as "in the future" is never retried.
 - Known limit: theme values are list positions, so `PAGEMIND = 5` must be rechecked if upstream adds a theme after Cover Grid.
 - Pre-existing, not from this work: upstream env `default` fails to build on this branch (`src/fork/ForkIdentity.h:19`, `CROSSPOINT_VERSION` undefined outside the pagemind envs).
-- Not yet measured: Home render time cold and warm.
+- Timing (2026-12-03, `phase-3/serial-timing.txt`, debug log in `HomeActivity::loadStatsSummary()`):
+  warm (cache valid, no new lines) 16-17 ms over 5 Home opens; cold (cache deleted over Wi-Fi, full
+  12,154-byte log, about 46 sessions) 102 ms, once. Roughly 8 ms per KB of log, so a year of reading
+  (about 180 KB) would cost about 1.5 s on the one visit that rebuilds. Free heap back to 157 KB after.
+- Committed and pushed: 5ad2e579 (with README images and the all-features GIF).
+
+## Phase 4 progress (2026-12-03)
+
+- Owner's choice: the stats panel is a selectable tile after the book (no new menu row). Confirm or a tap
+  opens `ReadingStatsActivity` (`src/activities/home/ReadingStatsActivity.*`), pushed so Back returns to Home.
+- Page: streak and best, today / week / month / all time, books finished, sessions, 7-day bars (80 px), and the
+  last 5 books with time and progress.
+- Memory: the page allocates `Stats` (~6 KB) in `onEnter` only and keeps the `Summary` plus 5 `RecentBook`
+  copies (~0.5 KB) as members. Panel helpers (`drawStreak`, `drawRow`, `drawBars`, `formatDuration`) are shared.
+- Numbers: the page shows the same `Summary` as Home plus `monthSeconds`, `totalSeconds`, `sessions` and the
+  recent books; the engine matches `scripts/reading_stats_ref.py` (Phase 1, 60/60, and the device log).
+- Build: pagemind_x4pro OK (RAM 34.3 %, flash 85.5 %, +3 KB); host 1123/1123. Flashed 2026-12-03; owner
+  checked it on the device ("looks okk"). Serial log `phase-4/serial.txt` (idle only, no errors).
+- Review round (4 reviewers, nothing blocking). Fixed: the page closes on Back only (docs and hints say Back);
+  `readingstats::loadSummary()` shared by Home and the page, Home's hook returns whether a summary loaded (no
+  read-back of the theme's static flag); Phase 3 timing lines removed from Home; cache log labelled by cache hit;
+  panel inset on the right so it clears the selection ring; the two-column branch removed (Home and its pages are
+  always portrait, only the reader rotates); OOM log gives the byte count.
+- Accepted, not changed: the stats code (~3 KB flash with this page) links into every env because the theme is
+  chosen at run time; PageMind ships only its own builds, so it is not put behind a build flag. A failed load
+  (no clock, OOM) shows the empty hint. Book time on the page counts only while the book stayed in the last 5.
+  `truncatedText` makes small heap strings per book on this once-per-visit page.
+- Fixed build flashed 2026-12-04 and checked by the owner: highlight, open with Confirm and with a tap, close on
+  Back. Serial: 4 opens and 4 closes, no errors, free heap back to about 156 KB on Home. That log names a book,
+  so it stays out of the repo.
 
 ## Gates
 
 - [x] Phase 1: stats engine, host tests and Python reference pass
 - [x] Phase 2: clock/capture audit on device, decision recorded, Bluetooth turn fix
-- [ ] Phase 3: PageMind default theme with stats panel on the device (done), timing check (open)
+- [x] Phase 3: PageMind default theme with stats panel on the device, timing check (warm 16 ms, cold 102 ms)
 - [ ] Phase 4: stats page, numbers match reference script
 - [ ] Phase 5: device checklist D1-D9, release 0.3.0, owner sign-off
 

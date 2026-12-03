@@ -28,8 +28,12 @@ class HomeActivity final : public Activity {
   }
   bool hasContinueReading = false;
   int continueReadingProgress = -1;
-  // PageMind theme: refreshes the reading stats and hands the summary to PageMindTheme.
-  void loadStatsSummary();
+  // PageMind theme: refreshes the reading stats and hands the summary to PageMindTheme; false if none.
+  bool loadStatsSummary();
+  // PageMind theme: the stats panel is a selectable tile right after the books (it opens the stats page).
+  bool hasStatsTile = false;
+  // Selectable tiles above the menu: the books, then the stats panel.
+  int tileCount() const { return static_cast<int>(recentBooks.size()) + (hasStatsTile ? 1 : 0); }
   bool coverRendered = false;      // Track if cover has been rendered once
   bool coverBufferStored = false;  // Track if cover buffer is stored
   uint8_t* coverBuffer = nullptr;  // HomeActivity's own buffer for cover image
@@ -81,6 +85,7 @@ class HomeActivity final : public Activity {
   void onFileTransferOpen();
   void onOpdsBrowserOpen();
   void onPluginsOpen();
+  void onReadingStatsOpen();
 
   int getMenuItemCount() const;
   bool storeCoverBuffer();    // Store frame buffer for cover image
