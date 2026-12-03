@@ -1,0 +1,42 @@
+# PageMind features added after Ask AI: Summarize so far and reading stats on Home.
+# Run with the pagemind_x4pro_demo firmware:
+#   uv run scripts/demo_capture.py demo/storyboard-features.yaml
+# Only public-domain books: copy demo/books/*.epub to "/PageMind Demo/" on the SD card.
+# Alice is the Standard Ebooks edition (CC0); spine 11 is chapter 7, "A Mad Tea-Party".
+# The theme must be "PageMind default" for the Home scene.
+
+output: out-features
+settle_seconds: 2.5
+
+books:
+  alice: /PageMind Demo/Alice in Wonderland.epub
+
+scenes:
+  - name: summary-page
+    caption: Back to a book after a break
+    steps:
+      - open: alice
+      - goto: [11, 3]
+      - shot: 11-summary-page
+
+  - name: summary
+    caption: Summarize so far, without spoilers
+    steps:
+      - language: English
+      - summarize: true
+      - shot: 12-summary
+      - back: true
+
+  - name: home-stats
+    caption: Your reading streak on Home
+    steps:
+      - home: true
+      - shot: 13-home-stats
+
+composites:
+  summary: [11-summary-page, 12-summary]
+  stats: [13-home-stats]
+
+captions:
+  summary: Summarize so far
+  stats: Reading stats on Home

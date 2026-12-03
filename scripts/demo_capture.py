@@ -25,7 +25,10 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from demo.frames import device_frame, framebuffer_to_image, on_background  # noqa: E402
 
-STEP_KINDS = {"open", "page", "goto", "language", "mark", "select", "picker", "ask", "back", "wait_for", "sleep", "shot"}
+STEP_KINDS = {
+    "open", "page", "goto", "language", "mark", "select", "picker", "ask", "summarize", "home", "back", "wait_for", "sleep",
+    "shot",
+}
 TASKS = {"explain", "define", "translate", "ask"}
 
 
@@ -177,6 +180,13 @@ def run(board: dict, dev: Device, out: Path) -> list[dict]:
             elif kind == "ask":
                 dev.command(f"ASK {value}")
                 dev.wait_for("DictionaryDefinition", 90)
+            elif kind == "summarize":
+                dev.command("SUMMARIZE")  # Reader Menu > Summarize so far
+                dev.wait_for("DictionaryDefinition", 120)
+            elif kind == "home":
+                dev.command("HOME")
+                dev.wait_for("Home", 30)
+                time.sleep(8)  # the cover thumbnail is made on the first visit, under a Loading popup
             elif kind == "back":
                 dev.command("BACK")
                 time.sleep(1.5)

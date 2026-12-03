@@ -1,0 +1,8 @@
+
+=== connected 17:53:00 ===
+[6176]   Wait complete:  8279x4_DRF (1342 ms)
+[7779] [DBG] [PWR] Going to low-power mode
+[10004] [INF] [MEM] Free: 156612 bytes, Total: 259468 bytes, Min Free: 156232 bytes, MaxAlloc: 114676 bytes
+[10005] [INF] [MEM] PSRAM: Free: 7212024 bytes, Total: 8388608 bytes, Min Free: 7212024 bytes, MaxAlloc: 7208948 bytes
+[20032] [INF] [MEM] Free: 156612 bytes, Total: 259468 bytes, Min Free: 156232 bytes, MaxAlloc: 114676 bytes
+[20033] [INF] [MEM] PSRAM: Free: 7212024 bytes, Total: 8388608 bytes, Min Free: 7212024 bytes, MaxAlloc: 7208948 bytes

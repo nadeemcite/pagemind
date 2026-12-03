@@ -43,3 +43,4 @@ pagemind-ai.json
 # PageMind demo capture: downloaded books and generated output
 demo/books/
 demo/out/
+demo/out-*/

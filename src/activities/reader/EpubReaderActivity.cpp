@@ -755,6 +755,10 @@ bool EpubReaderActivity::demoCommand(const char* command) {
     startClipSelection(-1, -1, ClipSelectionActivity::Mode::Clip);
     return true;
   }
+  if (strcmp(command, "SUMMARIZE") == 0) {
+    startSummarize();  // same as Reader Menu > Summarize so far
+    return true;
+  }
   if (strncmp(command, "GOTO ", 5) == 0) {
     int spine = -1, page = 0;
     if (sscanf(command + 5, "%d %d", &spine, &page) < 1 || !epub || spine < 0 || spine >= epub->getSpineItemsCount() ||

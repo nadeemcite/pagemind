@@ -1,0 +1,60 @@
+CMake Warning (author) at /opt/homebrew/share/cmake/Modules/FetchContent.cmake:1968 (message):
+  Calling FetchContent_Populate(wolfssl_src) is deprecated, call
+  FetchContent_MakeAvailable(wolfssl_src) instead.  Policy CMP0169 can be set
+  to OLD to allow FetchContent_Populate(wolfssl_src) to be called directly
+  for now, but the ability to call it with declared details will be removed
+  completely in a future version.
+Call Stack (most recent call first):
+  ai_secret_box/CMakeLists.txt:10 (FetchContent_Populate)
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) at /opt/homebrew/share/cmake/Modules/FetchContent.cmake:1968 (message):
+  Calling FetchContent_Populate(arduinojson_src) is deprecated, call
+  FetchContent_MakeAvailable(arduinojson_src) instead.  Policy CMP0169 can be
+  set to OLD to allow FetchContent_Populate(arduinojson_src) to be called
+  directly for now, but the ability to call it with declared details will be
+  removed completely in a future version.
+Call Stack (most recent call first):
+  ai_settings/CMakeLists.txt:10 (FetchContent_Populate)
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+      Start 167: ReadingStats.MonthIsCalendarMonth
+12/29 Test #167: ReadingStats.MonthIsCalendarMonth .......................   Passed    0.00 sec
+      Start 168: ReadingStats.FinishedBookCountedOnce
+13/29 Test #168: ReadingStats.FinishedBookCountedOnce ....................   Passed    0.00 sec
+      Start 169: ReadingStats.FinishedNeedsPath
+14/29 Test #169: ReadingStats.FinishedNeedsPath ..........................   Passed    0.00 sec
+      Start 170: ReadingStats.RecentBooksNewestFirstAndCapped
+15/29 Test #170: ReadingStats.RecentBooksNewestFirstAndCapped ............   Passed    0.00 sec
+      Start 171: ReadingStats.BadLinesAreSkipped
+16/29 Test #171: ReadingStats.BadLinesAreSkipped .........................   Passed    0.00 sec
+      Start 172: ReadingStats.FutureSessionSkippedWhenClockKnown
+17/29 Test #172: ReadingStats.FutureSessionSkippedWhenClockKnown .........   Passed    0.00 sec
+      Start 173: ReadingStats.LineFieldsAreParsed
+18/29 Test #173: ReadingStats.LineFieldsAreParsed ........................   Passed    0.00 sec
+      Start 174: ReadingStats.WindowWrapsAndKeepsOldStreak
+19/29 Test #174: ReadingStats.WindowWrapsAndKeepsOldStreak ...............   Passed    0.00 sec
+      Start 175: ReadingStats.OldSessionOutsideWindowCountsInTotalOnly
+20/29 Test #175: ReadingStats.OldSessionOutsideWindowCountsInTotalOnly ...   Passed    0.00 sec
+      Start 176: ReadingStats.OutOfOrderSessionsInsideWindow
+21/29 Test #176: ReadingStats.OutOfOrderSessionsInsideWindow .............   Passed    0.00 sec
+      Start 177: ReadingStats.UnknownClockGivesTotalsOnly
+22/29 Test #177: ReadingStats.UnknownClockGivesTotalsOnly ................   Passed    0.00 sec
+      Start 178: ReadingStats.CacheRoundTrip
+23/29 Test #178: ReadingStats.CacheRoundTrip .............................   Passed    0.00 sec
+      Start 179: ReadingStats.CacheRejectsBadInput
+24/29 Test #179: ReadingStats.CacheRejectsBadInput .......................   Passed    0.00 sec
+      Start 180: ReadingStats.IncrementalFoldEqualsRebuild
+25/29 Test #180: ReadingStats.IncrementalFoldEqualsRebuild ...............   Passed    0.00 sec
+      Start 181: ReadingStats.FinishedOverflowStillCounts
+26/29 Test #181: ReadingStats.FinishedOverflowStillCounts ................   Passed    0.00 sec
+      Start 182: ReadingStats.StateSizeIsBounded
+27/29 Test #182: ReadingStats.StateSizeIsBounded .........................   Passed    0.00 sec
+      Start 183: ReadingStats.TenThousandLineRebuildIsFast
+28/29 Test #183: ReadingStats.TenThousandLineRebuildIsFast ...............   Passed    0.02 sec
+      Start 184: ReadingStatsMatchesReference
+29/29 Test #184: ReadingStatsMatchesReference ............................   Passed    3.58 sec
+
+100% tests passed out of 29
+
+Total Test time (real) =   3.79 sec

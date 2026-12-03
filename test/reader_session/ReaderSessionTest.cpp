@@ -119,4 +119,23 @@ TEST(ReaderSession, MonotonicElapsedHandlesMillisWrap) {
   EXPECT_EQ(session.durationSeconds(), 5u);
 }
 
+// Upstream #4348: a page turned without noteTurn() (the Bluetooth remote path before
+// ActivityManager::remoteTurn called notePageTurn) adds nothing, so remote-only reading was lost.
+TEST(ReaderSession, TurnsThatAreNotNotedCountNothing) {
+  ReaderSession session;
+  anchor(session, 1000, 100, 1000);
+  anchor(session, 6000, 105, 1100);   // page changed, no noteTurn
+  anchor(session, 13000, 112, 1200);  // page changed, no noteTurn
+  EXPECT_EQ(session.durationSeconds(), 0u);
+  EXPECT_FALSE(session.isEmitWorthy());
+}
+
+// The remote path notes a chapter skip as not-forward, like a long-press skip on the buttons.
+TEST(ReaderSession, RemoteChapterSkipIsNotReading) {
+  ReaderSession session;
+  anchor(session, 1000, 100, 1000);
+  turnAndRender(session, /*forward && !chapter=*/false, true, 30000, 129, 3000);
+  EXPECT_EQ(session.durationSeconds(), 0u);
+}
+
 }  // namespace

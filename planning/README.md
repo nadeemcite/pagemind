@@ -30,6 +30,7 @@ X4 Pro ──HTTPS, API key──▶ user's Cloud Run proxy ──provider key�
 | 4 | [Device AI client](phase-4-ai-client.md) | Firmware can call the proxy and parse answers, with no UI yet | Complete |
 | 5 | [Ask AI user experience and public release](phase-5-ask-ai-ui.md) | Select text → Ask AI → answer screen; documented public release | Complete |
 | — | [Summarize so far](summarize-so-far.md) (second feature, own 5 phases) | Spoiler-free recap of the book up to the current page, for popular books | Released 0.2.0; [status](summarize-so-far-logs/STATUS.md) |
+| — | [Reading stats on Home](reading-stats.md) (third feature, own 5 phases) | Offline streak, today/week time and books finished on Home, plus a stats page | Phase 3 on device; [status](reading-stats-logs/STATUS.md) |
 
 Why this order:
 

@@ -1,0 +1,8 @@
+
+=== connected 16:56:03 ===
+[10018] [INF] [MEM] Free: 157276 bytes, Total: 259468 bytes, Min Free: 155008 bytes, MaxAlloc: 114676 bytes
+[10019] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[20046] [INF] [MEM] Free: 157276 bytes, Total: 259468 bytes, Min Free: 155008 bytes, MaxAlloc: 114676 bytes
+[20047] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes
+[30064] [INF] [MEM] Free: 157276 bytes, Total: 259468 bytes, Min Free: 155008 bytes, MaxAlloc: 114676 bytes
+[30065] [INF] [MEM] PSRAM: Free: 7199568 bytes, Total: 8388608 bytes, Min Free: 7199568 bytes, MaxAlloc: 7077876 bytes

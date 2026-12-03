@@ -232,8 +232,9 @@ struct RenderLock { static bool peek() { return false; } };
 struct ReaderActivity {
   std::atomic<bool> pageRendered{true};
   bool menu = false;
-  int pages = 0, chapters = 0;
+  int pages = 0, chapters = 0, notes = 0, readingTurns = 0;
   bool inputOverPage() const { return menu; }
+  void notePageTurn(bool forward, bool succeeded) { ++notes; readingTurns += forward && succeeded; }
   bool pageTurn(bool forward) { pages += forward ? 1 : -1; return true; }
   bool skipPages(int step) { chapters += step; return true; }
 };
@@ -253,6 +254,11 @@ void checkRouting(MappedInputManager& input) {
   input.update();
   assert(manager.remoteTurn(true, false));
   assert(manager.currentActivity->pages == 1 && !input.hasRemoteClick());
+  // Upstream #4348: a remote page turn counts toward the reading session; a chapter skip does not.
+  assert(manager.currentActivity->readingTurns == 1);
+  assert(manager.remoteTurn(true, true));
+  assert(manager.currentActivity->chapters == 1);
+  assert(manager.currentActivity->notes == 2 && manager.currentActivity->readingTurns == 1);
   for (bool reader : {true, false}) {
     manager.foregroundReader = reader;
     manager.currentActivity->menu = true;
@@ -266,7 +272,8 @@ void checkRouting(MappedInputManager& input) {
     }
     input.update();
     assert(!manager.remoteTurn(true, true));
-    assert(manager.currentActivity->chapters == 0 && !input.hasRemoteClick());
+    assert(manager.currentActivity->chapters == 1 && !input.hasRemoteClick());
+    assert(manager.currentActivity->notes == 2);  // turns refused under a menu are never noted
   }
   manager.context = false;
   assert(!manager.remoteTurn(true, false));

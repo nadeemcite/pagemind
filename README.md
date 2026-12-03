@@ -11,7 +11,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2b2b2b"></a>
 </p>
 
-<p align="center"><img src="docs/images/pagemind/hero.png" alt="A book page on the e-reader next to the Ask AI answer explaining it" width="760"></p>
+<p align="center"><img src="docs/images/pagemind/features.png" alt="Home with a reading streak, an Ask AI answer, and a Summarize so far recap on the e-reader" width="860"></p>
 
 ---
 
@@ -25,6 +25,15 @@ the open-source firmware for Xteink devices, and keeps everything CrossPoint doe
 It is **not** an official CrossPoint release. Please report PageMind problems
 [here](https://github.com/nadeemcite/pagemind/issues), not to CrossPoint.
 
+**What PageMind adds to CrossPoint:**
+
+- **Ask AI**: explain, define, translate or ask about any passage you select.
+- **[Summarize so far](#summarize-so-far)**: a spoiler-free recap when you come back to a book.
+- **[Reading stats on Home](#reading-stats-on-home)**: your day streak, time read today and this
+  week, and books finished, worked out on the reader with no internet.
+
+<p align="center"><img src="docs/images/pagemind/pagemind-demo.gif" alt="40-second demo: reading stats on Home, Ask AI, and Summarize so far on the e-reader" width="640"></p>
+
 ## What you can ask
 
 | | Task | You get |
@@ -36,7 +45,7 @@ It is **not** an official CrossPoint release. Please report PageMind problems
 
 <p align="center"><img src="docs/images/pagemind/steps.png" alt="Select a passage, tap Ask AI, choose Explain, read the answer" width="900"></p>
 
-<p align="center"><img src="docs/images/pagemind/pagemind-demo.gif" alt="30-second demo of Ask AI on the e-reader" width="640"></p>
+<p align="center"><img src="docs/images/pagemind/hero.png" alt="A book page on the e-reader next to the Ask AI answer explaining it" width="760"></p>
 
 **Made for real books:**
 
@@ -132,6 +141,8 @@ Picked a famous book back up and lost the thread? Open the **Reader Menu** and c
 **Summarize so far**. You get a short recap of the story up to the page you are on,
 plus a little background to help you follow it, without spoilers.
 
+<p align="center"><img src="docs/images/pagemind/summary.png" alt="A page of Alice in Wonderland and the Summarize so far recap of the story up to that page" width="640"></p>
+
 - **Popular books only.** The AI answers from what it already knows about the book. If it
   does not know the book well, it says so instead of guessing.
 - **What is sent** to your server and your AI provider: the title, the author, the chapter
@@ -144,6 +155,18 @@ plus a little background to help you follow it, without spoilers.
   in roughly one answer in thirty.
 - **Update your server.** This needs the latest server. If you deployed earlier, run
   `./deploy.sh` again; the reader tells you if your server is too old.
+
+### Reading stats on Home
+
+The **PageMind default** theme (**Settings → Display → UI Theme**, the default on a new install)
+shows your current book next to your reading stats: the day streak and your best streak, time read
+today and this week, books finished, and a bar for each of the last 7 days.
+
+<p align="center"><img src="docs/images/pagemind/stats.png" alt="Home with the current book and a 9-day reading streak panel" width="360"></p>
+
+- **Offline.** Worked out on the reader from its own reading log. Nothing is sent anywhere.
+- **What counts.** A page counts after 2 seconds on it. A day joins the streak after one minute of
+  reading. A book counts as finished when you reach 98 %.
 
 ## Cost
 

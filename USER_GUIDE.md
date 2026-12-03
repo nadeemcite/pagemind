@@ -113,6 +113,8 @@ The Home screen is the main entry point to the firmware. From here you can navig
 
 When saved reading progress is available, Lyra shows the percentage and a progress bar below the book title and author.
 
+With the "PageMind default" theme, Home shows your current book beside your reading stats: the day streak and best streak, time read today and this week, books finished, and a bar for each of the last 7 days. A day counts toward the streak after one minute of reading.
+
 ### 3.2 Reading Mode
 
 See [Reading Mode](#4-reading-mode) below for more information.
@@ -261,6 +263,7 @@ Settings are grouped into **System**, **Display**, **Reader**, **Controls**, **L
   - "Lyra" - The new theme for Crosspoint featuring rounded elements and menu icons
   - "Lyra Extended" - Lyra, but displays 3 books instead of 1 on the **[Home Screen](#31-home-screen)**
   - "RoundedRaff" - A rounded theme with additional visual styling
+  - "PageMind default" - Lyra Extended styling with one book and a reading stats panel (streak, today, this week, books finished, last 7 days) on the **[Home Screen](#31-home-screen)**. The default in PageMind builds
 
 - **Sunlight Fading Fix**: Configure whether to enable a software-fix for the issue where white X4 models may fade when used in direct sunlight:
   

@@ -455,6 +455,8 @@ bool ActivityManager::remoteTurn(const bool forward, const bool chapter) {
     return false;
   }
   const bool turned = chapter ? reader->skipPages(forward ? 1 : -1) : reader->pageTurn(forward);
+  // Count remote reading like button reading; a chapter skip is navigation (as in ReaderActivity::loop).
+  reader->notePageTurn(forward && !chapter, turned);
   if (turned) requestUpdate();
   return turned;
 }

@@ -10,6 +10,7 @@
 #include <LibraryBuilder.h>
 #include <LibraryIndexFile.h>
 #include <Memory.h>
+#include <TrustedTime.h>
 #include <Utf8.h>
 #include <Xtc.h>
 
@@ -24,7 +25,9 @@
 #include "OpdsServerStore.h"
 #include "RecentBooksStore.h"
 #include "components/UITheme.h"
+#include "components/themes/pagemind/PageMindTheme.h"
 #include "fontIds.h"
+#include "stats/ReadingStatsStore.h"
 #include "util/BookProgress.h"
 
 int HomeActivity::getMenuItemCount() const {
@@ -245,8 +248,11 @@ void HomeActivity::onEnter() {
     coverGridUi = makeUniqueNoThrow<CoverGridHomeUi>(renderer);
     if (!coverGridUi) LOG_ERR("HOME", "OOM: cover grid UI; using standard home");
   }
-  loadRecentBooks(coverGridUi ? CoverGridHomeUi::MAX_BOOKS : metrics.homeRecentBooksCount);
+  // PageMind theme: its stats panel takes the space of the second and third covers.
+  const bool pageMindHome = !coverGridUi && UITheme::hasPageMindHome();
+  loadRecentBooks(coverGridUi ? CoverGridHomeUi::MAX_BOOKS : pageMindHome ? 1 : metrics.homeRecentBooksCount);
   hasContinueReading = !recentBooks.empty();
+  if (pageMindHome) loadStatsSummary();
   if (coverGridUi) {
     fillCoverGridFromLibrary();
     resolveGridCoverPaths();
@@ -266,6 +272,20 @@ void HomeActivity::onEnter() {
 
   // Trigger first update
   requestUpdate();
+}
+
+void HomeActivity::loadStatsSummary() {
+  PageMindTheme::clearStatsSummary();
+  const int64_t now = trustedtime::trustedNow();
+  if (now <= 0) return;  // no trusted clock: days cannot be counted, so the panel stays hidden
+  // ~6 KB, freed before the first render: only the summary is kept (by the theme).
+  const auto stats = makeUniqueNoThrow<readingstats::Stats>();
+  if (!stats) {
+    LOG_ERR("HOME", "OOM: reading stats");
+    return;
+  }
+  readingstats::refresh(*stats, now);
+  PageMindTheme::setStatsSummary(stats->summarize(now, readingstats::localUtcOffsetMinutes(now)));
 }
 
 void HomeActivity::onExit() {

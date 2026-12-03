@@ -150,3 +150,14 @@ Complete when A1–A4 and D1–D4 pass and the README slots are filled.
 | D3 | | | | |
 | D4 | | | | |
 | Owner sign-off | | | | |
+
+## All-features set (2026-12-03)
+
+- New serial commands in the demo build: `HOME` (go to Home) and `SUMMARIZE` (Reader Menu > Summarize so far).
+  New storyboard steps `home` and `summarize`.
+- `demo/storyboard-features.yaml` captures Summarize so far and the Home stats panel with Alice in Wonderland
+  (Standard Ebooks edition, CC0; copy it to `/PageMind Demo/`). Only public-domain books appear in images.
+- `demo/storyboard-all.yaml` joins both runs without the device: copy `out/raw` and `out-features/raw` into
+  `out-all/raw`, merge the two `manifest.json` files in GIF order, then run it with `--rerender --video`.
+- Run 2026-12-03: all scenes unattended; the first Home shot caught the cover "Loading" popup, so the `home`
+  step now waits 8 s. 40 s video; README images `features`, `summary`, `stats` and the GIF updated.

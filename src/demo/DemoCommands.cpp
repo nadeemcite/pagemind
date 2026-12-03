@@ -84,6 +84,11 @@ bool handle(const std::string& command) {
       activityManager.goToReader(arg);
       reply("OK", "OPEN");
     }
+  } else if (verb == "HOME") {
+    activityManager.goHome();
+    reply("OK", "HOME");
+  } else if (verb == "SUMMARIZE") {
+    reply(activityManager.demoCommand("SUMMARIZE") ? "OK" : "ERR", "SUMMARIZE");
   } else if (verb == "BACK" || verb == "CONFIRM" || verb == "NEXT" || verb == "PREV") {
     const RemoteButton b = verb == "BACK"      ? RemoteButton::Back
                            : verb == "CONFIRM" ? RemoteButton::Confirm

@@ -1,0 +1,41 @@
+# Every PageMind feature in one set: the Ask AI shots (storyboard.yaml) plus
+# Summarize so far and Home stats (storyboard-features.yaml). Not run on the device:
+# merge both runs into out-all (see planning/demo-capture.md), then
+#   uv run scripts/demo_capture.py demo/storyboard-all.yaml --rerender --video
+
+output: out-all
+settle_seconds: 2.5
+
+books: {}
+
+# Shots only, in GIF order; listed so the composites below validate.
+scenes:
+  - name: all
+    steps:
+      - shot: 13-home-stats
+      - shot: 01-reading
+      - shot: 02-select
+      - shot: 03-picker
+      - shot: 04-explain
+      - shot: 05-define
+      - shot: 06-other-language
+      - shot: 07-translate-english
+      - shot: 08-answer-spanish
+      - shot: 11-summary-page
+      - shot: 12-summary
+
+composites:
+  features: [13-home-stats, 04-explain, 12-summary]
+  hero: [01-reading, 04-explain]
+  steps: [02-select, 03-picker, 04-explain, 05-define]
+  languages: [06-other-language, 07-translate-english, 08-answer-spanish]
+  summary: [11-summary-page, 12-summary]
+  stats: [13-home-stats]
+
+captions:
+  features: Reading stats, Ask AI and Summarize so far
+  hero: Ask your e-reader about what you are reading
+  steps: Select, ask, read
+  languages: Any book, any language
+  summary: Summarize so far, without spoilers
+  stats: Your reading streak on Home
