@@ -141,3 +141,15 @@ Bangkok, `secs` 79, progress 1030 to 1090. Time and date are right. Updated tota
   for the owner to choose: https://claude.ai/artifact/PRS7ayBUPX7R59WEbKrNHu
 - 2026-12-03: Owner chose **E, dashboard split**. Plan design section updated. The engine already
   provides every number E shows (streak, longest, today, week, finished, last7).
+
+## Phase 5 progress (2026-12-04)
+
+- D1 pass: panel (10-day streak, today 4 min, week 3h 23m, month 1h 21m, all time 6h 44m, 2 finished, 50 sessions) matches `scripts/reading_stats_ref.py` on the copied log exactly.
+- D4 pass: the Alice session ended at 98.8% and the finished count went 1 to 2.
+- D9 not applicable (owner does not use Almanac; stats do not depend on it).
+- D6: orientation changes work in the reader only; Home is portrait only.
+- Open: D2 (after midnight Bangkok), D3 (offline read), D5 (Lyra Extended and back), D7 (phase-3 timing may stand), D8 (20 round trips; 6 so far, Home heap 153-157 KB).
+- Serial recorder output (`phase-5/serial-24h.txt`) names a book, so it stays out of the repo.
+- D8 pass (2026-12-04): 18 more Home/reader round trips on the recorder, 21 reader opens in all. Free heap at reader enter 155,180 B and at exit 153,056 B, identical on every trip (no growth); Home back to 156.8 KB. Only errors: a book's oversized CSS skipped, three first-open section-cache rebuilds, no IMU on this unit; none from stats.
+- D5 pass (owner): Lyra Extended shows three covers and no panel; PageMind default shows the panel.
+- D3 pass on count (2026-12-04): Wi-Fi is off unless a feature needs it, so normal reads are offline. A 2 min read raised sessions 58 to 59. Boot log reads the battery-backed RTC (12:04 and 12:17, matching real time) before any Wi-Fi. Session start time to be confirmed from the log file when D2 is fetched.
