@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PageMind: ask your e-reader about what you are reading</title>
+  <meta name="description" content="PageMind is free, open-source firmware that brings Ask AI, translation, spoiler-free summaries and reading stats to your e-ink reader. Install it from your browser. Best on Xteink X4 Pro.">
+  <meta property="og:title" content="PageMind: your e-reader, now it thinks">
+  <meta property="og:description" content="Ask AI, translation, spoiler-free summaries and reading stats on e-ink. Free and open source. Install from your browser.">
+  <meta property="og:image" content="img/og.png">
+  <meta name="theme-color" content="#F5F1E8">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#top" aria-label="PageMind home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 7.5c4-1.6 8-1.6 12 1v17c-4-2.6-8-2.6-12-1z" fill="currentColor"/>
+          <path d="M28 7.5c-4-1.6-8-1.6-12 1v17c4-2.6 8-2.6 12-1z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="23.5" cy="5" r="2.2" class="brand__spark"/>
+        </svg>
+        <span>PageMind</span>
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#ask">Ask AI</a>
+        <a href="#languages">Languages</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="https://github.com/nadeemcite/pagemind" class="nav__gh" aria-label="PageMind on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+        </a>
+      </nav>
+      <a class="btn btn--ink btn--sm" href="#install">Install</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow reveal">Free, open-source firmware for e-ink readers</p>
+          <h1 class="hero__title reveal">Your <span class="nw">e-reader,</span><br>now it <em>thinks</em>.</h1>
+          <p class="hero__lede reveal">Select any passage and ask. PageMind explains, defines and translates it, catches you up on the story so far, and counts your reading streak. Right there on the e-ink page.</p>
+          <div class="hero__cta reveal">
+            <a class="btn btn--ink btn--lg" href="#install">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Install PageMind
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#ask">See what it does</a>
+          </div>
+          <ul class="hero__facts reveal" aria-label="At a glance">
+            <li><span class="dot"></span>Best on <strong>Xteink X4 Pro</strong></li>
+            <li><span class="dot"></span>Installs from your browser</li>
+            <li><span class="dot"></span>Your server, your key</li>
+          </ul>
+        </div>
+
+        <div class="hero__stage reveal">
+          <div class="halo" aria-hidden="true"></div>
+          <figure class="device device--hero" data-cycle="hero">
+            <div class="device__screen">
+              <img src="img/screens/01-reading.png" alt="PageMind on an e-reader" width="480" height="800">
+              <div class="device__flash" aria-hidden="true"></div>
+            </div>
+            <div class="device__chin" aria-hidden="true"></div>
+          </figure>
+          <ol class="steps-rail" aria-label="Demo steps">
+            <li class="is-on">Read</li>
+            <li>Select</li>
+            <li>Ask AI</li>
+            <li>Understand</li>
+          </ol>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Explain</span><i>✦</i><span>Define</span><i>✦</i><span>Translate</span><i>✦</i><span>Ask a question</span><i>✦</i><span>Summarize so far</span><i>✦</i><span>Day streaks</span><i>✦</i><span>Hindi &amp; Indic scripts</span><i>✦</i><span>No spoilers</span><i>✦</i>
+        <span>Explain</span><i>✦</i><span>Define</span><i>✦</i><span>Translate</span><i>✦</i><span>Ask a question</span><i>✦</i><span>Summarize so far</span><i>✦</i><span>Day streaks</span><i>✦</i><span>Hindi &amp; Indic scripts</span><i>✦</i><span>No spoilers</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- PROBLEM -->
+    <section class="section intro">
+      <div class="wrap narrow">
+        <p class="pull reveal">You hit a word you don't know, a sentence you can't untangle, a line in a language you're still learning. <span class="muted">Normally you put the book down and reach for your phone.</span></p>
+        <p class="pull pull--answer reveal">With PageMind, you never leave the page.</p>
+      </div>
+    </section>
+
+    <!-- ASK AI -->
+    <section class="section" id="ask">
+      <div class="wrap split">
+        <div class="split__copy">
+          <p class="eyebrow reveal">Ask AI</p>
+          <h2 class="reveal">Ask your book <em>anything</em>.</h2>
+          <p class="lede reveal">Select a passage, tap <strong>Ask AI</strong>, pick what you need. The answer arrives in seconds, set in your reading font and paged like a book.</p>
+          <div class="tabs reveal" role="tablist" aria-label="Ask AI tasks">
+            <button role="tab" aria-selected="true" data-screen="04-explain.png" data-alt="Ask AI explaining a passage in simple words">
+              <span class="tabs__k">01</span><span class="tabs__t">Explain</span><span class="tabs__d">The passage in simple words</span>
+            </button>
+            <button role="tab" aria-selected="false" data-screen="05-define.png" data-alt="Ask AI defining a word as it is used in the passage">
+              <span class="tabs__k">02</span><span class="tabs__t">Define</span><span class="tabs__d">A word, as it's used <em>here</em></span>
+            </button>
+            <button role="tab" aria-selected="false" data-screen="07-translate-english.png" data-alt="Ask AI translating a Hindi passage into English">
+              <span class="tabs__k">03</span><span class="tabs__t">Translate</span><span class="tabs__d">Into the language you choose</span>
+            </button>
+            <button role="tab" aria-selected="false" data-screen="08-answer-spanish.png" data-alt="Ask AI answering in Spanish">
+              <span class="tabs__k">04</span><span class="tabs__t">Ask a question</span><span class="tabs__d">Your own question, in your language</span>
+            </button>
+          </div>
+        </div>
+        <div class="split__stage reveal">
+          <figure class="device" data-tabs-target>
+            <div class="device__screen">
+              <img src="img/screens/04-explain.png" alt="Ask AI explaining a passage in simple words" width="480" height="800">
+              <div class="device__flash" aria-hidden="true"></div>
+            </div>
+            <div class="device__chin" aria-hidden="true"></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section class="section section--tint" id="languages">
+      <div class="wrap">
+        <div class="center">
+          <p class="eyebrow reveal">Every language you read</p>
+          <h2 class="reveal">Read Premchand in Hindi.<br><em>Understand every line.</em></h2>
+          <p class="lede reveal">Answers render properly in Hindi and other Indic scripts, with real conjuncts and vowel signs. Translate a page, or ask in Spanish about an English classic.</p>
+        </div>
+        <div class="duo reveal">
+          <figure class="device device--sm">
+            <div class="device__screen"><img src="img/screens/06-other-language.png" alt="A Hindi page from Panch Parmeshwar by Premchand" width="480" height="800"></div>
+            <div class="device__chin" aria-hidden="true"></div>
+            <figcaption>पंच परमेश्वर, Premchand</figcaption>
+          </figure>
+          <div class="duo__arrow" aria-hidden="true">
+            <svg viewBox="0 0 120 40"><path d="M4 20h100m0 0-12-10m12 10-12 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="sparkles"><i></i><i></i><i></i><i></i><i></i></span>
+            <small>Translate</small>
+          </div>
+          <figure class="device device--sm">
+            <div class="device__screen"><img src="img/screens/07-translate-english.png" alt="The same passage translated into English" width="480" height="800"></div>
+            <div class="device__chin" aria-hidden="true"></div>
+            <figcaption>The same page, in English</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARY + STATS -->
+    <section class="section">
+      <div class="wrap cards2">
+        <article class="feature reveal">
+          <div class="feature__media">
+            <figure class="device device--sm device--tilt-l">
+              <div class="device__screen"><img src="img/screens/12-summary.png" alt="Summarize so far: a spoiler-free recap of Alice in Wonderland" width="480" height="800"></div>
+              <div class="device__chin" aria-hidden="true"></div>
+            </figure>
+          </div>
+          <p class="eyebrow">Summarize so far</p>
+          <h3>Back after a week? <em>Catch up in a page.</em></h3>
+          <p>A recap of everything up to where you stopped. Only pages you've read are sent, never pages ahead, so there are no spoilers.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__media">
+            <figure class="device device--sm device--tilt-r">
+              <div class="device__screen"><img src="img/screens/13-home-stats.png" alt="Home screen with a 9 day reading streak and time read today and this week" width="480" height="800"></div>
+              <div class="device__chin" aria-hidden="true"></div>
+            </figure>
+          </div>
+          <p class="eyebrow">Reading stats on Home</p>
+          <h3>Your streak, <em>right on the cover.</em></h3>
+          <p>Day streak, time read today and this week, books finished. Worked out on the reader itself, with no internet and no account.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section section--ink" id="how">
+      <div class="wrap">
+        <div class="center">
+          <p class="eyebrow eyebrow--light reveal">How it works</p>
+          <h2 class="reveal">A tiny reader. <em>A brain in your cloud.</em></h2>
+          <p class="lede reveal">An e-reader chip has a few hundred kilobytes of memory, far too little for an AI model or even an AI app. So PageMind sends only what you selected to <strong>your own small server</strong>, which talks to the AI and sends back a short answer.</p>
+        </div>
+        <div class="flow reveal" aria-label="Reader sends a few kilobytes to your server, which calls your AI provider">
+          <div class="flow__node">
+            <div class="flow__icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="5" width="24" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M17 13h14M17 18h14M17 23h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h4>Your reader</h4>
+            <p>Sends the selection and the page on screen. A few KB.</p>
+          </div>
+          <div class="flow__wire"><span class="flow__packet"></span><small>HTTPS · certificate checked</small></div>
+          <div class="flow__node flow__node--glow">
+            <div class="flow__icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 36h21a8 8 0 0 0 1-15.9A11 11 0 0 0 15 18a9 9 0 0 0-1 18z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="24" cy="27" r="3" fill="currentColor"/></svg>
+            </div>
+            <h4>Your AI server</h4>
+            <p>Runs on your Google Cloud. Holds your API key. Logs only sizes and timing.</p>
+          </div>
+          <div class="flow__wire flow__wire--2"><span class="flow__packet"></span><small>your API key</small></div>
+          <div class="flow__node">
+            <div class="flow__icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11.3 11.3l4.2 4.2M32.5 32.5l4.2 4.2M11.3 36.7l4.2-4.2M32.5 15.5l4.2-4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="24" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+            </div>
+            <h4>The AI you choose</h4>
+            <p>OpenAI, any OpenAI-compatible API, or Ollama.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY -->
+    <section class="section" id="privacy">
+      <div class="wrap">
+        <div class="center">
+          <p class="eyebrow reveal">Private by design</p>
+          <h2 class="reveal">Your books stay <em>yours</em>.</h2>
+        </div>
+        <div class="grid3">
+          <article class="card reveal">
+            <span class="card__n">i.</span>
+            <h3>Only what you ask about</h3>
+            <p>The selection, the page on screen, the title and author, and your answer language. Nothing else leaves the reader.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__n">ii.</span>
+            <h3>Your server, your key</h3>
+            <p>The AI key lives in your Google Secret Manager. The reader's own key is stored encrypted, with a secret that never leaves the device.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__n">iii.</span>
+            <h3>Nothing comes to us</h3>
+            <p>No PageMind account, and your questions go only to your server. Wi-Fi turns on only when you ask, and off again after.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section class="section section--tint install" id="install">
+      <div class="wrap">
+        <div class="center">
+          <p class="eyebrow reveal">Install</p>
+          <h2 class="reveal">A few minutes. <em>One cable.</em></h2>
+          <p class="lede reveal">Install right from this page. Your books, fonts, settings and reading progress stay on the SD card.</p>
+        </div>
+
+        <div class="installer reveal">
+          <div class="installer__badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="currentColor"/></svg>
+            Performs best on <strong>Xteink X4 Pro</strong>
+          </div>
+          <ol class="installer__steps">
+            <li><span>1</span><div><h4>Plug in</h4><p>Connect your reader to a computer with a USB-C data cable and wake it.</p></div></li>
+            <li><span>2</span><div><h4>Click install</h4><p>Choose your reader in the browser prompt. The page checks it, then installs the latest PageMind.</p></div></li>
+            <li><span>3</span><div><h4>Read</h4><p>The reader restarts into PageMind. Everything on your SD card is still there.</p></div></li>
+          </ol>
+          <div class="installer__action">
+            <button class="btn btn--ink btn--xl" id="install-btn" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v6M17 4v6M5 10h14v3a7 7 0 0 1-14 0zM12 20v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Connect &amp; install PageMind
+            </button>
+            <p class="installer__meta"><span id="fw-version">Latest release</span> · free · MIT licensed</p>
+            <p class="installer__note" id="browser-note" hidden>Installing needs <strong>Chrome or Edge on a computer</strong>. You can still read about PageMind here, then come back on a desktop.</p>
+            <p class="installer__status" id="install-status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="installer__foot">
+            <a href="#" id="restore-btn" class="link">Restore official CrossPoint</a>
+            <span aria-hidden="true">·</span>
+            <a class="link" href="https://github.com/nadeemcite/pagemind/releases/latest">Download the .bin</a>
+            <span aria-hidden="true">·</span>
+            <a class="link" href="https://github.com/nadeemcite/pagemind/blob/personal/docs/fix-bricked-xteink.md">Reader not starting?</a>
+          </div>
+        </div>
+
+        <div class="after">
+          <h3 class="reveal">Then turn on <em>Ask AI</em></h3>
+          <div class="after__grid">
+            <div class="after__step reveal"><span>1</span><p><strong>Deploy your AI server.</strong> One script sets it up on your Google Cloud and stores your key safely.</p><code>./deploy.sh</code></div>
+            <div class="after__step reveal"><span>2</span><p><strong>Copy one file.</strong> Put <code>pagemind-ai.json</code> on the SD card and restart. PageMind encrypts the key and deletes the file.</p></div>
+            <div class="after__step reveal"><span>3</span><p><strong>Select. Ask. Read.</strong> That's it. Setup usually takes under half an hour.</p></div>
+          </div>
+          <p class="center reveal"><a class="btn btn--ghost" href="https://github.com/nadeemcite/pagemind#2-deploy-your-ai-server">Full setup guide on GitHub →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap narrow">
+        <h2 class="center reveal">Questions</h2>
+        <div class="faq">
+          <details class="reveal"><summary>Will I lose my books or progress?</summary><p>No. Books, fonts, settings, bookmarks and progress live on the SD card, and the installer only replaces the firmware. Backing up the SD card's <code>/.crosspoint/</code> folder first is still a good habit.</p></details>
+          <details class="reveal"><summary>Which readers does it work on?</summary><p>PageMind is built and tested for the <strong>Xteink X4 Pro</strong>, and that's where it performs best. Readers with a different chip, such as the X4 and X3, can't run this build, and the installer will stop before touching them.</p></details>
+          <details class="reveal"><summary>Which browsers can install it?</summary><p>Chrome, Edge or another Chromium browser on a Mac, Windows or Linux computer. Installing over USB uses Web Serial, which Safari, Firefox and phones don't support.</p></details>
+          <details class="reveal"><summary>Can I go back to CrossPoint?</summary><p>Yes, any time. Use <em>Restore official CrossPoint</em> above. Your books and progress stay put.</p></details>
+          <details class="reveal"><summary>Do I need to pay for anything?</summary><p>PageMind is free and open source. Ask AI runs on your own Google Cloud and AI provider, so you pay them directly for what you use.</p></details>
+          <details class="reveal"><summary>My reader came from a third-party store. Anything to know?</summary><p>Some units have USB flashing locked. Read <a class="link" href="https://github.com/crosspoint-reader/crosspoint-reader#usb-locked-devices-xteink-unlocker">CrossPoint's note on locked devices</a> before installing any custom firmware.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSER -->
+    <section class="closer">
+      <div class="wrap center">
+        <h2 class="reveal">Turn the page <em>smarter</em>.</h2>
+        <div class="hero__cta hero__cta--center reveal">
+          <a class="btn btn--ink btn--lg" href="#install">Install PageMind</a>
+          <a class="btn btn--ghost btn--lg" href="https://github.com/nadeemcite/pagemind">Star on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p><strong>PageMind</strong> is open source under the MIT licence and built on <a class="link" href="https://github.com/crosspoint-reader/crosspoint-reader">CrossPoint Reader</a>. It is not an official CrossPoint release and is not affiliated with Xteink.</p>
+      <p class="muted">Made for readers. Public-domain books shown: Alice in Wonderland, A Tale of Two Cities, Panch Parmeshwar.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
