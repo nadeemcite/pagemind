@@ -117,7 +117,16 @@ async function install(kind) {
     const terminal = { clean() {}, writeLine: (s) => log(s), write: (s) => log(s) };
     const loader = new ESPLoader({ transport, baudrate: 115200, terminal });
     phase = "connect";
-    const chipDesc = await loader.main();
+    let chipDesc;
+    try {
+      chipDesc = await loader.main();
+    } catch (e) {
+      log(`Connect failed: ${e?.stack || e}`);
+      const busy = /open|busy|access|NetworkError|InvalidState/i.test(`${e?.name} ${e?.message}`);
+      throw new Stop(busy
+        ? "The reader is in use by another app or browser tab. Close it (for example another flasher tab or Arduino), then try again. Nothing was changed."
+        : "The reader didn't answer. Unplug it, plug it back in, wake it, and try again. Some readers bought from third-party stores have USB flashing locked. Nothing was changed.");
+    }
     log(`Connected: ${chipDesc}`);
     step("connect", "ok");
 
@@ -172,18 +181,27 @@ async function install(kind) {
     phase = "restart";
     step("boot", "ok");
 
-    // 6. Restart
+    // 6. Release the reader. The X4 Pro does not reliably restart over USB, so the
+    // person replugs and holds the power button (same advice as CrossPoint's flasher).
     step("restart", "run");
-    await loader.after("hard_reset");
+    try {
+      await transport.setDTR(false);
+      await transport.setRTS(true);
+      await new Promise((r) => setTimeout(r, 100));
+      await loader.after("hard_reset");
+    } catch (e) {
+      log(`Reset skipped: ${e?.message || e}`);
+    }
     await transport.disconnect().catch(() => {});
     transport = null;
     step("restart", "ok");
     phase = "done";
 
     ui.keep.hidden = true;
+    const restart = "<strong>Unplug the USB cable, plug it back in, then press and hold the power button</strong> until the reader starts.";
     ui.doneText.innerHTML = kind === "pagemind"
-      ? `PageMind ${entry.version} is installed. Your reader is restarting, and your books are still there. Next, <a class="link" href="#install-ai" data-close>turn on Ask AI</a>.`
-      : `Official CrossPoint ${entry.version} is installed. Your reader is restarting, and your books are still there.`;
+      ? `PageMind ${entry.version} is installed. ${restart} Your books are still there. Next, <a class="link" href="#install-ai" data-close>turn on Ask AI</a>.`
+      : `Official CrossPoint ${entry.version} is installed. ${restart} Your books are still there.`;
     ui.done.hidden = false;
   } catch (err) {
     const running = ui.steps.find((li) => li.dataset.state === "run");
