@@ -274,7 +274,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v6M17 4v6M5 10h14v3a7 7 0 0 1-14 0zM12 20v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Connect &amp; install PageMind
             </button>
-            <p class="installer__meta"><span id="fw-version">Latest release</span> · free · MIT licensed</p>
+            <p class="installer__meta"><span class="beta">Beta</span> <span id="fw-version">Latest release</span> · free · MIT licensed</p>
             <p class="installer__note" id="browser-note" hidden>Installing needs <strong>Chrome or Edge on a computer</strong>. You can still read about PageMind here, then come back on a desktop.</p>
             <p class="installer__status" id="install-status" role="status" aria-live="polite"></p>
           </div>
@@ -287,7 +287,7 @@
           </div>
         </div>
 
-        <div class="after">
+        <div class="after" id="install-ai">
           <h3 class="reveal">Then turn on <em>Ask AI</em></h3>
           <div class="after__grid">
             <div class="after__step reveal"><span>1</span><p><strong>Deploy your AI server.</strong> One script sets it up on your Google Cloud and stores your key safely.</p><code>./deploy.sh</code></div>
@@ -334,6 +334,36 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="flasher" id="flasher" aria-labelledby="fl-title">
+    <div class="flasher__head">
+      <h3 id="fl-title">Installing PageMind</h3>
+      <button class="flasher__x" id="fl-close" type="button" aria-label="Close">×</button>
+    </div>
+    <ol class="flasher__steps">
+      <li data-step="download">Download and check the firmware</li>
+      <li data-step="connect">Connect to your reader</li>
+      <li data-step="check">Check the reader</li>
+      <li data-step="write">Install</li>
+      <li data-step="boot">Switch to the new version</li>
+      <li data-step="restart">Restart the reader</li>
+    </ol>
+    <div class="flasher__bar"><span id="fl-bar"></span></div>
+    <p class="flasher__pct" id="fl-pct"></p>
+    <div class="flasher__msg flasher__msg--warn" id="fl-warn" hidden>
+      <p id="fl-warn-text"></p>
+      <div class="flasher__btns"><button class="btn btn--ghost btn--sm" id="fl-warn-stop" type="button">Cancel</button><button class="btn btn--ink btn--sm" id="fl-warn-go" type="button">Continue anyway</button></div>
+    </div>
+    <div class="flasher__msg flasher__msg--done" id="fl-done" hidden><p id="fl-done-text"></p></div>
+    <div class="flasher__msg flasher__msg--error" id="fl-error" hidden>
+      <p id="fl-error-text"></p>
+      <div class="flasher__btns"><a class="btn btn--ghost btn--sm" href="https://github.com/nadeemcite/pagemind/blob/personal/docs/fix-bricked-xteink.md">Help</a><button class="btn btn--ink btn--sm" id="fl-retry" type="button">Try again</button></div>
+    </div>
+    <p class="flasher__keep" id="fl-keep">Keep the cable connected and this tab open.</p>
+    <details class="flasher__log"><summary>Technical log</summary><pre id="fl-log"></pre></details>
+  </dialog>
+
   <script src="app.js" defer></script>
+  <script type="module" src="installer.js"></script>
 </body>
 </html>

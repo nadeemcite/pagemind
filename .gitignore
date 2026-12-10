@@ -44,3 +44,6 @@ pagemind-ai.json
 demo/books/
 demo/out/
 demo/out-*/
+
+# Web installer: firmware copied in by site/fetch-firmware.sh
+site/firmware/

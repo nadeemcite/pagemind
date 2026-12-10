@@ -271,6 +271,40 @@ code { font: 500 .88em ui-monospace, SFMono-Regular, Menlo, monospace; backgroun
   box-shadow: 0 20px 40px -18px rgba(0,0,0,.6); transition: opacity .35s, transform .35s var(--ease); }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
+/* installer dialog */
+.flasher { width: min(560px, calc(100% - 32px)); padding: 30px 32px 24px; border: 1.5px solid var(--ink); border-radius: 26px; background: #fffdf8; color: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink), 0 40px 80px -30px rgba(0,0,0,.5); }
+.flasher::backdrop { background: rgba(27,27,31,.45); backdrop-filter: blur(4px); }
+.flasher[open] { animation: pop .35s var(--ease); }
+.flasher__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.flasher__head h3 { font-size: 1.5rem; }
+.flasher__x { border: 0; background: none; font-size: 1.8rem; line-height: 1; cursor: pointer; color: var(--muted); padding: 4px 8px; border-radius: 8px; }
+.flasher__x:hover { color: var(--ink); background: var(--paper-2); }
+.flasher__steps { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
+.flasher__steps li { position: relative; padding-left: 34px; font-size: .98rem; color: var(--muted); transition: color .3s; }
+.flasher__steps li::before { content: ""; position: absolute; left: 0; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; border: 1.5px solid var(--rule); box-sizing: border-box; }
+.flasher__steps li[data-state="run"] { color: var(--ink); font-weight: 600; }
+.flasher__steps li[data-state="run"]::before { border-color: var(--amber); border-top-color: transparent; animation: spin .8s linear infinite; }
+.flasher__steps li[data-state="ok"] { color: var(--ink); }
+.flasher__steps li[data-state="ok"]::before { background: var(--ink); border-color: var(--ink); }
+.flasher__steps li[data-state="ok"]::after { content: ""; position: absolute; left: 7px; top: 50%; width: 5px; height: 9px; margin-top: -6px; border: solid var(--paper); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.flasher__steps li[data-state="fail"] { color: #A3341F; font-weight: 600; }
+.flasher__steps li[data-state="fail"]::before { background: #A3341F; border-color: #A3341F; }
+.flasher__bar { height: 8px; border-radius: 99px; background: var(--paper-2); overflow: hidden; }
+.flasher__bar span { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--amber), var(--amber-2)); transition: width .25s; }
+.flasher__pct { min-height: 1.5em; margin-top: 10px; font-size: .9rem; color: var(--muted); }
+.flasher__msg { margin-top: 16px; padding: 16px 18px; border-radius: 16px; font-size: .97rem; }
+.flasher__msg--warn { background: #FBF0DC; border: 1px solid #EBCB8F; }
+.flasher__msg--done { background: #EEF3E6; border: 1px solid #C5D6AE; }
+.flasher__msg--error { background: #F8E7E2; border: 1px solid #E3B4A7; }
+.flasher__btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+.flasher__keep { margin-top: 16px; font-size: .88rem; color: var(--muted); }
+.flasher__log { margin-top: 14px; font-size: .85rem; color: var(--muted); }
+.flasher__log summary { cursor: pointer; }
+.flasher__log pre { max-height: 180px; overflow: auto; margin: 8px 0 0; padding: 12px; border-radius: 12px; background: var(--paper-2); font: .74rem/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+
 /* reveal */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .reveal.is-in { opacity: 1; transform: none; }
@@ -322,3 +356,4 @@ code { font: 500 .88em ui-monospace, SFMono-Regular, Menlo, monospace; backgroun
   .reveal { opacity: 1; transform: none; }
   .hero__title em::after { transform: scaleX(1); }
 }
+.beta { display: inline-block; padding: 2px 8px; margin-right: 4px; border-radius: 99px; border: 1px solid var(--amber); color: var(--amber); font: 600 .72rem/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px; }

@@ -1,6 +1,16 @@
 # PageMind web installer and landing page
 
-**Status:** Phase 1 built in `site/`, waiting on Nadeem's review (gate 1)
+**Status:** Deployed on Nadeem's go (2026-12-10) for a demo, before the device test.
+The install button is labelled Beta. Gate 2 (two device installs) is still owed.
+Phase 1 approved and pushed (`aedbfdd9`). Phase 2 built, browser-tested
+up to port selection; waiting on the two device installs (gate 2).
+
+Phase 2 files: `site/installer.js` (flow and dialog), `site/flash-core.js`
+(partition table, otadata, image checks; unit-tested in Node), vendored
+`site/vendor/esptool-js/` 0.7.1, `site/fetch-firmware.sh` (copies the latest
+PageMind and CrossPoint X4 Pro `.bin` into `site/firmware/`, gitignored).
+Ask AI settings live on the SD card (`/.crosspoint/ai.json`), so a reinstall
+keeps them.
 
 ## Decisions (Nadeem, 2026-12-10)
 

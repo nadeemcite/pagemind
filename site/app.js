@@ -1,4 +1,4 @@
-// PageMind site: motion, tabs, browser check. The installer itself arrives in Phase 2.
+// PageMind site: motion and tabs. The installer lives in installer.js.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, el = document) => el.querySelector(s);
@@ -100,30 +100,4 @@
     tio.observe(tabDevice);
   }
 
-  // Toast
-  const toast = $("#toast");
-  let toastTimer;
-  const say = (msg) => {
-    toast.textContent = msg;
-    toast.classList.add("is-on");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("is-on"), 4200);
-  };
-
-  // Installer (Phase 1: browser check only)
-  const canFlash = "serial" in navigator;
-  if (!canFlash) $("#browser-note").hidden = false;
-  fetch("firmware/latest.json", { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((m) => { if (m && m.version) $("#fw-version").textContent = `PageMind ${m.version}`; })
-    .catch(() => {});
-
-  $("#install-btn").addEventListener("click", () => {
-    if (!canFlash) { say("Open this page in Chrome or Edge on a computer to install."); return; }
-    say("Preview build: the installer arrives in the next phase.");
-  });
-  $("#restore-btn").addEventListener("click", (e) => {
-    e.preventDefault();
-    say("Preview build: restore arrives with the installer.");
-  });
 })();

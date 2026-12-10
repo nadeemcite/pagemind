@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://nadeemcite.github.io/pagemind/"><strong>🌐 Visit the PageMind site and install it from your browser →</strong></a>
+</p>
+
 <h1 align="center">PageMind</h1>
 
 <p align="center">
@@ -87,12 +91,19 @@ under half an hour.
 ### 1. Install PageMind on the reader
 
 1. Back up the SD card's `/.crosspoint/` folder (progress, settings, bookmarks).
-2. Download `pagemind-<version>-x4pro.bin` from the
-   [latest release](https://github.com/nadeemcite/pagemind/releases/latest).
-3. Connect the X4 Pro by USB-C, wake it, and flash the file with the
-   [CrossPoint web flasher](https://crosspointreader.com/#flash-tools)
-   (select X4 Pro → *Custom .bin*), or with
-   `esptool.py --chip esp32s3 --baud 921600 write_flash 0x10000 pagemind-<version>-x4pro.bin`.
+2. Connect the X4 Pro by USB-C, wake it, and open the
+   **[PageMind site](https://nadeemcite.github.io/pagemind/#install)** in Chrome or Edge
+   on a computer. Click **Connect & install PageMind** and choose your reader.
+
+Other ways: download `pagemind-<version>-x4pro.bin` from the
+[latest release](https://github.com/nadeemcite/pagemind/releases/latest) and flash it with the
+[CrossPoint web flasher](https://crosspointreader.com/#flash-tools) (select X4 Pro → *Custom .bin*),
+or with esptool. Clear the boot selection first, so the reader starts the slot you write:
+
+```bash
+esptool.py --chip esp32s3 erase_region 0xe000 0x2000
+esptool.py --chip esp32s3 --baud 921600 write_flash 0x10000 pagemind-<version>-x4pro.bin
+```
 
 Your books, fonts, settings and reading progress are kept.
 

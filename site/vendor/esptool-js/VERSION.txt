@@ -1,0 +1,2 @@
+esptool-js 0.7.1 (Apache-2.0), from https://www.npmjs.com/package/esptool-js
+Unmodified bundle.js. See LICENSE.
